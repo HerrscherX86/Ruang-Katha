@@ -1,0 +1,18 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+# Gradle build output, in every module (the template only ignored the root /build)
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Kotlin build-session directory (Kotlin 2.2+)
+.kotlin
