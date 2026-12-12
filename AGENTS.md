@@ -78,7 +78,8 @@ Every feature follows the same MVI shape:
 
 - **No Android framework types in `:core:domain` or `:core:epub-parser`.** They are plain
   Kotlin/JVM modules on purpose; the build enforces this. Domain models are mapped in
-  `:core:data`.
+  `:core:data`, and only `:core:data` may depend on `:core:epub-parser` — do not add the parser
+  to `:app` or a feature module.
 - **PrismalAGSL is a dependency of `:core:ui` only.** Other modules consume `GlassSurface`,
   `GlassTopBar`, `GlassScaffold`, and `GlassBackground`; never reference
   `com.styropyr0.prismal.*` elsewhere. Per-theme tuning belongs in `GlassDefaults` /

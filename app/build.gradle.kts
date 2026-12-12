@@ -46,7 +46,8 @@ dependencies {
     implementation(project(":core:domain"))
     implementation(project(":core:data"))
     implementation(project(":core:ui"))
-    implementation(project(":core:epub-parser"))
+    // :core:epub-parser is intentionally not an app dependency: only :core:data may know the
+    // parser exists, so the rest of the app depends on domain models instead.
     implementation(project(":feature:library"))
     implementation(project(":feature:reader"))
     implementation(project(":feature:tts"))
