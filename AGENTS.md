@@ -7,26 +7,25 @@ pagination, TTS, and a glassmorphism design system built on PrismalAGSL.
 
 ## Current status
 
-**Phase 0 — Project Foundation is complete. Next up: Phase 1 — Custom EPUB parser.**
+**Phase 1 — Custom EPUB parser is in progress; the engine and its corpus tests are green.**
 
-- All modules exist and compile; Hilt graph and CI workflow are in place.
-- `./gradlew test`, `./gradlew lint`, and `./gradlew assembleDebug` pass locally.
-- Glass wrappers and light/dark themes are implemented in `:core:ui`.
-- Phase 0 gate closed on 2026-12-12: all 8 on-device tests green on an Infinix X6873
-  (Android 16 / API 36) — Prismal's Liquid tier, the glass wrappers in light and dark, the
-  Hilt graph at runtime, and a real `MainActivity` launch. Re-run
-  `./gradlew :core:ui:connectedDebugAndroidTest :app:connectedDebugAndroidTest` after touching
-  the glass layer.
-- Phase 1+ is not started. `:core:epub-parser` is a contract plus a placeholder that returns
-  `EpubParseResult.Malformed`; `:feature:reader`, `:feature:tts`, and `:feature:settings` are
-  placeholder screens; the library is backed by an always-empty stub repository.
+- Phase 0 is complete (verified on-device 2026-12-12).
+- `:core:epub-parser` now parses zip → `container.xml` → OPF (Dublin Core metadata, manifest,
+  spine, cover cascade) → chapter XHTML → NAV/NCX, and exposes a framework-free publication
+  model (metadata, manifest, spine-ordered chapters, block/inline content, TOC tree, cover).
+- 51 JVM tests pass, including 11 committed real-world books (EPUB 2 + NCX, EPUB 3 + NAV,
+  three producers) and a generated messy archive. See `core/epub-parser/README.md` and
+  `core/epub-parser/src/test/resources/corpus/README.md`.
+- Remaining Phase 1 work: settle the app-facing domain/data seam the import use case will use
+  (the parser contract is already Android-free), then wire it in Phase 2. The reader/TTS/
+  settings screens and library repository are still placeholders.
 
 Phase checklist (update when a gate is met):
 
 | Phase | Scope | Status |
 |---|---|---|
 | 0 | Foundation: modules, Hilt, glass theme, CI | Complete — verified on API 36 |
-| 1 | Custom EPUB parser (container/OPF/spine/TOC/XHTML) | Not started |
+| 1 | Custom EPUB parser (container/OPF/spine/TOC/XHTML) | In progress — engine + corpus green |
 | 2 | Library: import (SAF + share), list/grid, Room | Not started |
 | 3 | Core reader: pagination, TOC, themes, position | Not started |
 | 4 | Bookmarks, highlights, annotations, export | Not started |
@@ -40,6 +39,7 @@ Run from the repository root:
 
 ```sh
 ./gradlew test                 # JVM unit tests in every module
+./gradlew :core:epub-parser:test   # parser engine + real-world corpus
 ./gradlew lint                 # Android lint (CI gate)
 ./gradlew assembleDebug        # debug APK + instrumentation APK compilation
 ./gradlew :core:ui:connectedDebugAndroidTest   # glass + Prismal tier proof (API 33+ device)
@@ -57,7 +57,8 @@ provide `platforms;android-37.0` and `build-tools;37.0.0`.
 :core:common          Injectable dispatchers / shared utilities (plain Kotlin/JVM)
 :core:domain          Framework-free models, repository interfaces, use cases (plain Kotlin/JVM)
 :core:data            Room/DataStore and repository implementations (Android library)
-:core:epub-parser     In-house EPUB parsing engine (plain Kotlin/JVM)
+:core:epub-parser     In-house EPUB parser: archive/container/OPF/spine/NAV-NCX/XHTML
+                      → framework-free publication model (plain Kotlin/JVM)
 :core:ui              Theme + glassmorphism design system (only module that sees PrismalAGSL)
 :feature:library      Library screen (MVI ViewModel + stateless screen)
 :feature:reader       Reader screen
@@ -87,6 +88,10 @@ Every feature follows the same MVI shape:
   export/import in settings.
 - **Custom EPUB parser only.** Do not add Readium or another EPUB library. The parser must
   return `Malformed` rather than throw on bad input, and must remain testable on the JVM.
+- **Parser damage is a warning, not a failure.** Structural stages (archive, container, OPF,
+  manifest, spine) can fail the book; a missing NCX/NAV, broken manifest item, or unparseable
+  chapter must degrade to an `EpubWarning` and keep the rest readable. Never load external
+  DTDs/entities: EPUBs are untrusted input.
 - **minSdk 33 / compileSdk 37 are load-bearing.** minSdk 33 guarantees Prismal's Liquid glass
   tier (no fallback path); compileSdk 37 is required by Prismal and current androidx
   artifacts. Do not lower either without revisiting the PRD and the glass tests.
@@ -114,8 +119,9 @@ Every feature follows the same MVI shape:
 - Compose UI tests live in `androidTest` and run on an API 33+ device/emulator. Keep them
   stateless (`createComposeRule`) unless the test is specifically exercising the real activity
   (`createAndroidComposeRule`).
-- The parser's real-world corpus (EPUB 2/3, Calibre/Sigil/publisher exports, malformed files)
-  arrives with Phase 1; every parsing stage needs a graceful-failure test.
+- The parser's real-world corpus lives in `core/epub-parser/src/test/resources/corpus` (checked
+  in, offline). Keep additions redistributable and update its README. Every parsing stage needs
+  a graceful-failure test; `DefaultEpubParser.parse` must never throw.
 - Prefer testing behavior over implementation details; keep state-driven screens renderable
   from a plain `UiState` so previews and tests do not need Hilt.
 
@@ -130,4 +136,4 @@ Update `AGENTS.md` in the same change that:
 
 Keep it short and factual: this file is the first thing the next agent (or future you) reads.
 
-_Last updated: 2026-12-12 (Phase 0 complete; on-device gate verified)._
+_Last updated: 2026-12-13 (Phase 1 parser engine + corpus tests green)._

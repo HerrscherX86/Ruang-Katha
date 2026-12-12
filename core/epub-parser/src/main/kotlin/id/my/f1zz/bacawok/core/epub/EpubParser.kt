@@ -3,16 +3,20 @@ package id.my.f1zz.bacawok.core.epub
 /**
  * Entry point of the in-house EPUB parsing engine.
  *
- * Phase 0 ships this contract only. The container / OPF / spine / NAV-NCX / XHTML
- * implementation — the bulk of the work — is Phase 1 (see PRD §4 "Reference Material" for the
- * traversal order and cover-resolution cascade the implementation must follow).
+ * Implementations must never throw for malformed input; return [EpubParseResult.Malformed]
+ * instead. Recoverable damage inside a readable publication is reported through
+ * [EpubParseResult.Success.warnings].
+ *
+ * The parser is a plain Kotlin/JVM module: it has no Android framework dependency, so the whole
+ * engine (including its real-world corpus) runs as fast JVM unit tests.
  */
 interface EpubParser {
 
     /**
-     * Parses one EPUB archive.
+     * Parses one EPUB archive held in memory.
      *
-     * Implementations must never throw for malformed input; return [EpubParseResult.Malformed].
+     * The caller owns the bytes; the parser copies only the text resources it needs and reads
+     * binary resources (covers) on demand.
      */
     fun parse(epub: ByteArray): EpubParseResult
 }
