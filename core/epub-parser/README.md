@@ -21,10 +21,17 @@ when (result) {
 }
 ```
 
+For app-owned files, call `DefaultEpubParser().parse(file)`. It indexes the central directory
+with `ZipFile`, reads only requested entries and closes the archive before returning.
+Library import uses the default cover extraction. The reader calls
+`parse(file, loadCover = false)` to skip loading the cover into memory. Cover images
+referenced in chapter content still resolve through `EpubImages`. The byte-array overload handles in-memory sources such as backup records. The corpus test checks
+that both paths return the same metadata, chapters, navigation and cover bytes.
+
 ## Pipeline
 
 1. **Archive** — `EpubArchive` indexes the zip, normalizes entry names, caches small text
-   resources, and caps every read (zip-bomb defence).
+   resources for in-memory archives, and caps every read (zip-bomb defence).
 2. **Container** — `META-INF/container.xml` → OPF path. Case/percent-encoding tolerant.
 3. **Package** — OPF: Dublin Core metadata (namespace-aware), manifest, spine order/linear
    flags, NAV/NCX pointers, and the cover cascade (EPUB 3 `cover-image` → EPUB 2

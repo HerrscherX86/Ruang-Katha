@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "id.my.f1zz.bacawok.core.data"
+    namespace = "id.my.f1zz.ruangkatha.core.data"
     compileSdk {
         version = release(37)
     }
@@ -18,6 +18,10 @@ android {
     }
 }
 
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     api(project(":core:domain"))
     implementation(project(":core:common"))
@@ -28,5 +32,7 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
 
-    testImplementation(libs.junit)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.datastore.preferences)
+    ksp(libs.androidx.room.compiler)
 }

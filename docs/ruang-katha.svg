@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="512" height="512">
+  <title>Ruang Katha</title>
+  <clipPath id="mask"><rect x="18" y="18" width="72" height="72" rx="16"/></clipPath>
+  <g clip-path="url(#mask)">
+    <path fill="#97372E" d="M0,0H108V108H0Z"/>
+    <path fill="#832E29" d="M0,89Q54,52 108,89V108H0Z"/>
+    <path fill="#FFEAC6" d="M28,37Q42,35 52,44V74Q42,66 28,67Z"/>
+    <path fill="#FFFAEF" d="M56,44Q60,40 64,39V59L70,55L76,59V37H80V67Q66,66 56,74Z"/>
+    <path fill="#FFBF67" d="M66,34L74,33V55L70,52L66,55Z"/>
+  </g>
+</svg>

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "id.my.f1zz.bacawok"
+    namespace = "id.my.f1zz.ruangkatha"
     // API 37 is not optional: PrismalAGSL declares minCompileSdk=37 in its AAR metadata,
     // and so do androidx.core 1.19.x / androidx.lifecycle 2.11.x.
     compileSdk {
@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "id.my.f1zz.bacawok"
+        applicationId = "id.my.f1zz.ruangkatha"
         // API 33 pins every supported device to PrismalAGSL's "Liquid" tier (full AGSL
         // refraction), so no legacy/standard glass fallback path has to be built.
         minSdk = 33
@@ -61,6 +61,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

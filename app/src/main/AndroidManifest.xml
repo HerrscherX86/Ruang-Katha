@@ -3,25 +3,33 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
-        android:name=".BacaWokApplication"
-        android:allowBackup="true"
+        android:name=".RuangKathaApplication"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.BacaWok">
+        android:theme="@style/Theme.RuangKatha">
+        <activity
+            android:name=".ReaderActivity"
+            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.BacaWok"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.RuangKatha"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/epub+zip" />
             </intent-filter>
         </activity>
     </application>

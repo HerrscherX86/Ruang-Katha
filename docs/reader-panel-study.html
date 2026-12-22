@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Katha · Reader panel study</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sky:#b7daf5;--muted:#bdc7d2;--line:#ffffff24;--ink:#eee9df}
+body{margin:0;background:radial-gradient(ellipse at 25% 32%,#223348,transparent 52%),#10151c;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:980px;min-height:100svh;margin:auto;padding:40px 28px;display:grid;grid-template-columns:minmax(320px,414px) minmax(320px,1fr);gap:clamp(36px,7vw,92px);align-items:center}
+h1,h2,h3,p{margin:0}h1,h2,h3,article{font-family:Georgia,serif;font-weight:400;line-height:1.16}
+h1{font-size:clamp(40px,4.4vw,58px);letter-spacing:-.04em;margin:24px 0 18px}
+h2{font-size:29px}h3{font-size:24px}
+small,.tag{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#e4c491}
+small{display:flex;align-items:center;gap:12px}
+.ribbon{width:15px;height:24px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+aside p{color:var(--muted);max-width:40ch}
+button,input,select{font:inherit;color:inherit;min-height:48px;min-width:48px;border:0;background:transparent;border-radius:14px}
+button,select{cursor:pointer}button{padding:0 12px;color:var(--sky);font-weight:600}
+button:hover,select:hover{background:#ffffff0c}button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:2px solid #edc988;outline-offset:-2px}
+.steps{margin:28px 0 16px;border-bottom:1px solid var(--line)}
+.steps button{display:flex;text-align:left;width:100%;gap:14px;align-items:baseline;padding:18px 6px;border-top:1px solid var(--line);border-radius:0}
+.steps span{color:var(--ink);flex:1}
+.steps em{display:block;font:400 14px/1.55 system-ui,sans-serif;color:var(--muted);margin-top:4px}
+aside footer{font-size:13px;color:var(--muted)}
+.phone{grid-area:1 / 1;position:relative;background:#17191c;box-shadow:0 28px 75px #0006,0 0 0 1px #ffffff30,inset 0 0 0 4px #ffffff06;border-radius:34px;overflow:hidden;height: min(774px,90svh);min-height:610px;font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#page{height:100%;display:flex;flex-direction:column;padding:14px}
+#location{flex:1;text-align:left;line-height:1.4;color:var(--ink)}
+#location span{font-weight:400;font-size:13px;color:var(--sky)}
+progress{width:100%;height:3px;border:0;accent-color:var(--sky);margin:9px 0;background:#45505d}
+progress::-webkit-progress-bar{background:#45505d}progress::-webkit-progress-value{background:var(--sky)}
+article{overflow:auto;flex:1;padding:24px 16px;font:19px/1.65 Georgia,serif;scrollbar-width:thin}
+article h2{margin:6px 0 22px}article p{margin-bottom:1.1em}
+article .tag{font-family:system-ui,sans-serif}
+mark{background:#775c25;color:#fff1cf;border-radius:3px;padding:2px}
+nav,.panel{border:1px solid var(--line);background:linear-gradient(145deg,#303a46f7,#1b2029fc 82%);border-radius:22px;box-shadow:0 8px 25px #0003}
+nav{padding:3px 6px;justify-content:space-around!important}
+#shade{position:absolute;inset:0;background:#060a1059;display:flex;align-items:flex-end;padding:10px}
+[hidden]{display:none!important}
+.panel{max-height:94%;overflow:auto;width:100%;padding:8px 16px 18px}
+.panel h2{font:600 18px system-ui}
+#now{color:var(--muted);margin:6px 0 22px}
+#destination{margin-top:6px;overflow-wrap:anywhere}
+#stepper{margin:12px 0}
+#stepper button,select{background:#ffffff0a;border:1px solid var(--line);padding:0 9px}
+#range{width:100%;accent-color:var(--sky)}
+.primary{width:100%;border-radius:28px;background:var(--sky);color:#102536;padding:8px 12px}
+.primary:hover{background:#c7e6ff}
+#query{width:100%;background:#131923aa;border:1px solid var(--line);padding:0 12px;margin:8px 0}
+#count{color:var(--muted);padding:0 0 6px}
+#results button{display:block;width:100%;padding:14px 2px;border-top:1px solid var(--line);text-align:left;border-radius:0;overflow-wrap:anywhere}
+#results span{display:block;color:var(--ink);font:17px/1.4 Georgia;margin-top:4px}
+#export{margin-top:14px;gap:10px;flex-wrap:wrap}
+#export button{flex:1;background:#ffffff0a}select{font-size:14px}
+@media(max-width:760px){main{display:flex;flex-direction:column;gap:22px;padding:24px 10px}aside,.phone{width:100%;max-width:414px}aside{padding:0 10px}h1{font-size:35px;margin:12px 0}.steps{margin:12px 0}.steps button{padding:10px 4px}.steps em{display:none}.phone{height:82svh}.panel{padding-inline:12px}#stepper{flex-wrap:wrap}article{padding-inline:9px}}
+</style>
+<main>
+<aside>
+<small><span class="ribbon"></span> Ruang Katha · Design study</small>
+<h1>Keep your place.</h1>
+<p>Try two small changes to the reader. The page stays put until you choose a destination.</p>
+<div class="steps">
+<button id="tryJump">01 <span>Preview a jump<em>Change chapters. Compare the current location with the proposed destination, then cancel or go.</em></span> ↗</button>
+<button id="tryNotes">02 <span>Find a note<em>Search for “tide”. Check what would be exported, or tap the result and return to your passage.</em></span> ↗</button>
+</div>
+<footer>Interactive excerpt · Three sample chapters · No app data<br>Only the controls under review are shown. Export previews the text locally.</footer>
+</aside>
+<section class="phone" aria-label="Reader example">
+<div id="page">
+<div class="row"><button id="location" aria-haspopup="dialog"></button><button id="back" hidden>↶ Return</button></div>
+<progress id="progress" max="36" aria-label="Approximate book progress"></progress>
+<article id="passage" tabindex="0"></article>
+<nav class="row"><button id="jump">Go to page</button><button id="notes">Annotations</button></nav>
+</div>
+<div id="shade" hidden>
+<section class="panel" role="dialog" aria-modal="true" aria-labelledby="title">
+<div class="row"><h2 id="title"></h2><button id="dismiss">Cancel</button></div>
+<div id="navigator">
+<p id="now"></p>
+<div class="tag">Destination</div>
+<h3 id="destination" aria-live="polite"></h3>
+<div class="row" id="stepper"><button id="prev">← Previous</button><button id="next">Next chapter →</button></div>
+<div id="within">
+<label for="range" id="label"></label>
+<input id="range" type="range" min="1" max="12">
+</div>
+<button id="go" class="primary"></button>
+</div>
+<div id="annotations" hidden>
+<input id="query" type="search" placeholder="Search annotations" aria-label="Search annotations">
+<div id="count" role="status"></div>
+<div id="results"></div>
+<div id="export" class="row">
+<select id="format" aria-label="Export format"><option>Text</option><option>Markdown</option></select>
+<button id="preview" aria-expanded="false">Export all 3 ↗</button>
+</div>
+<div id="sample" hidden><h3 style="margin-top:16px">Export preview</h3><pre style="white-space:pre-wrap"></pre></div>
+</div>
+</section>
+</div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const chapters=['The Crossing','The Last Ferry','A Light on Shore'];
+const pages=[
+ ['The tide had lifted the wooden steps clear of the mud. I stood with my shoes in one hand and my ticket in the other.', 'From across the water came the sound of someone tuning a piano. I knew the house by the note that always fell flat.'],
+ ['On the pier, a boy in a red cap waved me forward. He was carrying a small brass key on a length of string.', '“Your sister sent this,” he said, dropping it into my palm. The key was still warm.'],
+ ['From the hill I could see the whole bay. One lamp was still lit at the end of the quay.', 'When the fog lifted, the blue door was open. I slipped the key into my pocket and walked home.']
+];
+const marks=[{c:0,p:4,q:'The tide had lifted the wooden steps clear of the mud.'},{c:1,p:8,q:'The key was still warm.'},{c:2,p:2,q:'One lamp was still lit at the end of the quay.'}];
+let c=1,p=3,prior,dc,opener;
+const position=()=> 'Chapter '+(c+1)+' · Page '+p+' of 12';
+function render(){
+ $('location').innerHTML='The Last Ferry<br><span>'+position()+' ⌄</span>';
+ $('back').hidden=!prior;
+ $('progress').value=c*12+p-1;
+ $('passage').innerHTML='<div class="tag">Chapter '+(c+1)+'</div><h2>'+chapters[c]+'</h2>'+pages[c].map(t=>'<p>'+(marks[c].p===p?t.replace(marks[c].q,'<mark>'+marks[c].q+'</mark>'):t)+'</p>').join('');
+ $('passage').scrollTop=0;
+}
+function openPanel(nav,source){
+ if($('shade').hidden) opener=source;
+ $('page').inert=true;
+ $('shade').hidden=false;
+ $('navigator').hidden=!nav;
+ $('annotations').hidden=nav;
+ $('title').textContent=nav?'Reading navigation':'Bookmarks & highlights';
+ $('dismiss').textContent=nav?'Cancel':'Done';
+ if(nav){
+  dc=c;$('range').value=p;
+  $('now').textContent='Reading now · '+position()+' · About '+Math.round($('progress').value/36*100)+'%';
+  update();
+ }else{$('query').value='';filter()}
+ $('shade').querySelector('section').scrollTop=0;
+ $('dismiss').focus({preventScroll:true});
+ $('shade').scrollIntoView({block:'nearest'});
+}
+function closePanel(){
+ $('shade').hidden=true;$('page').inert=false;opener.focus({preventScroll:true});
+}
+function update(){
+ $('prev').disabled=dc===0;$('next').disabled=dc===2;
+ $('destination').textContent=(dc+1)+' · '+chapters[dc];
+ $('within').hidden=dc!==c;
+ $('label').textContent='Page '+$('range').value+' of 12';
+ $('go').disabled=dc===c&&p===+$('range').value;
+ $('go').textContent=dc===c?'Go to page '+$('range').value:'Go to start of chapter '+(dc+1);
+}
+function move(ch,num){
+ if(ch!==c||num!==p)prior=[c,p];
+ c=ch;p=num;closePanel();render();$('passage').focus({preventScroll:true});
+}
+function filter(){
+ const term=$('query').value.trim().toLowerCase();
+ const found=marks.filter(m=>(m.q+' '+chapters[m.c]).toLowerCase().includes(term));
+ $('count').textContent=found.length?found.length+' of 3 annotations':'No matches · Clear the search to see all three';
+ $('results').replaceChildren();
+ for(const m of found){
+  const button=document.createElement('button');
+  button.innerHTML=chapters[m.c]+' · p. '+m.p+'<span>'+m.q+'</span>';
+  button.onclick=()=>move(m.c,m.p);
+  $('results').append(button);
+ }
+ $('sample').hidden=true;$('preview').setAttribute('aria-expanded','false');
+}
+function exportText(){
+ const md=$('format').value==='Markdown';
+ $('sample').querySelector('pre').textContent=marks.map(m=>(md?'## ':'')+chapters[m.c]+' · p. '+m.p+'\n'+(md?'> ':'')+m.q).join('\n\n');
+}
+$('preview').onclick=()=>{
+ exportText();$('sample').hidden=!$('sample').hidden;
+ $('preview').setAttribute('aria-expanded',String(!$('sample').hidden));
+ if(!$('sample').hidden)$('sample').scrollIntoView({block:'nearest'});
+};
+$('format').onchange=exportText;
+$('query').oninput=filter;
+for (const id of ['tryJump','location','jump','tryNotes','notes']) $(id).onclick=()=>openPanel(!['tryNotes','notes'].includes(id),$(id));
+$('range').oninput=update;
+$('prev').onclick=()=>{dc--;update()};
+$('next').onclick=()=>{dc++;update()};
+$('go').onclick=()=>move(dc,dc===c?+$('range').value:1);
+$('back').onclick=()=>{[c,p]=prior;prior=null;render();$('location').focus()};
+$('dismiss').onclick=closePanel;
+$('shade').onclick=e=>{if(e.target===$('shade'))closePanel()};
+document.onkeydown=e=>{if(e.key==='Escape'&&!$('shade').hidden)closePanel()};
+render();
+</script>
+</html>

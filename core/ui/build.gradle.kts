@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "id.my.f1zz.bacawok.core.ui"
+    namespace = "id.my.f1zz.ruangkatha.core.ui"
     compileSdk {
         version = release(37)
     }
@@ -23,6 +23,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:domain"))
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.material3)
     api(libs.androidx.compose.ui)

@@ -1,18 +1,55 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-# Gradle build output, in every module (the template only ignored the root /build)
+# Gradle, Kotlin, and Android build output
+.gradle/
+.kotlin/
 build/
-/captures
-.externalNativeBuild
-.cxx
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+*.apks
+*.aar
+
+# Local SDK configuration and IDE files
 local.properties
-# Kotlin build-session directory (Kotlin 2.2+)
-.kotlin
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Local development tools
+/.agents/
+/.reasonix/
+/.codex/
+/.claude/
+
+# Local secrets and signing credentials
+.env
+.env.*
+!.env.example
+keystore.properties
+signing.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+
+# Personal ebook collections and library backups
+*.epub
+!core/epub-parser/src/test/resources/corpus/*.epub
+*.cbz
+*.bacawok
+*.ruangkatha
+*.m4b
+
+# Private device screenshots (may contain books and notes)
+/docs/Screenshot/
+
+# OS and temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~

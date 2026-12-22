@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "id.my.f1zz.bacawok.feature.library"
+    namespace = "id.my.f1zz.ruangkatha.feature.library"
     compileSdk {
         version = release(37)
     }
@@ -27,6 +27,7 @@ dependencies {
     implementation(project(":core:ui"))
 
     implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "id.my.f1zz.bacawok.feature.tts"
+    namespace = "id.my.f1zz.ruangkatha.feature.tts"
     compileSdk {
         version = release(37)
     }

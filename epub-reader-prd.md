@@ -178,22 +178,15 @@ Each phase has a concrete target and explicit **passing conditions** — the pha
 - A dedicated panel lists all bookmarks/highlights per book and jumping to one navigates correctly.
 - Export of annotations to a plain text/Markdown file works.
 
-### Phase 5 — Text-to-Speech
-**Target:** User can have the current chapter read aloud, with controls and background playback.
-**Passing conditions:**
-- TTS reads chapter content in correct order, respecting paragraph/sentence boundaries.
-- Play/pause/skip/speed controls work and reflect state accurately.
-- Auto-highlighting of the currently-spoken sentence stays in sync with paginated content.
-- Playback continues via foreground service with working media notification when the app is backgrounded.
 
-### Phase 6 — Data Portability & Settings
+### Phase 5 — Data Portability & Settings
 **Target:** Settings screen complete, including manual export/import of library data.
 **Passing conditions:**
 - Export produces a single file containing library metadata, bookmarks, highlights, and reading progress.
 - Import correctly restores that data on a fresh install/device without duplicating existing entries.
 - Storage management (cache clearing, space usage) is accurate.
 
-### Phase 7 — Polish & Hardening
+### Phase 6 — Polish & Hardening
 **Target:** Release-quality pass across the whole app.
 **Passing conditions:**
 - Glassmorphism styling is visually consistent across every screen and all four themes (verified blur/contrast is legible in each theme, not just default).
